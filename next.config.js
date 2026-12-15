@@ -34,6 +34,11 @@ const nextConfig = {
         hostname: "32.199.52.84",
         port: "5001",
         pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
+        hostname: "sports.astrainternal.com",
+        pathname: "/uploads/**",
       }
     ],
   },
