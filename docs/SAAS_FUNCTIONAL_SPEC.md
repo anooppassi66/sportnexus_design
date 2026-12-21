@@ -1,7 +1,7 @@
-# Papas Platform: Multi-Tenant SaaS Functional Specification
+# SportNexus Platform: Multi-Tenant SaaS Functional Specification
 
 Status: Draft v0.1
-Scope: Convert the single-store Papas Willow system (storefront + admin panel + backend API + MySQL) into a platform that can be sold to multiple vendors, each served on their own sub-domain.
+Scope: Convert the single-store Allsportnexus system (storefront + admin panel + backend API + MySQL) into a platform that can be sold to multiple vendors, each served on their own sub-domain.
 
 ---
 
@@ -24,7 +24,7 @@ Scope: Convert the single-store Papas Willow system (storefront + admin panel + 
 | Term | Meaning |
 |---|---|
 | Platform | The whole system we own and host |
-| Tenant / Vendor | A business that buys the software (e.g. Papas Willow) |
+| Tenant / Vendor | A business that buys the software (e.g. Allsportnexus) |
 | Super Admin | Our staff, manage all tenants |
 | Vendor Admin | The tenant's owner/staff, log in to the admin panel |
 | Store (existing `stores` table) | A physical branch/outlet *inside* a tenant. Not the same as a tenant |
@@ -97,7 +97,7 @@ Unique constraints that are global today (e.g. admin email, product SKU/slug, ca
 - TLS: wildcard certificate (Let's Encrypt DNS-01 or similar).
 - Reverse proxy (Nginx) forwards the `Host` header to Next.js and the API.
 - Next.js middleware reads `Host`, extracts the slug, and passes it as a header; the API verifies the tenant from that same host.
-- Local development: `*.localhost` works in modern browsers (e.g. `papas.localhost:4004`).
+- Local development: `*.localhost` works in modern browsers (e.g. `allsportnexus.localhost:4004`).
 
 ### 5.3 Future: custom domains
 A vendor may map `www.theirshop.com` via `tenant_domains` (CNAME + verification + automatic certificate). Out of scope for v1, but the resolver looks up `tenant_domains` first so this is an addition, not a rewrite.
@@ -161,10 +161,10 @@ Order and account emails use the tenant's name and logo, and send from a platfor
 
 ---
 
-## 7. Migration of the Existing Papas Willow Data
+## 7. Migration of the Existing Allsportnexus Data
 
-1. Back up `papas_admin_db`.
-2. Create the `tenants` row for Papas Willow (slug e.g. `papas`).
+1. Back up `allsportnexus_admin_db`.
+2. Create the `tenants` row for Allsportnexus (slug e.g. `allsportnexus`).
 3. Add `tenant_id` columns, back-fill with that tenant's id, then set NOT NULL and add indexes and composite unique keys.
 4. Move existing uploads into `uploads/<tenant_id>/`, and update stored paths.
 5. Verify record counts before and after; run the isolation tests.
@@ -182,7 +182,7 @@ Order and account emails use the tenant's name and logo, and send from a platfor
 | Scalability | Stateless API so it can run multiple instances; the DB can move to a managed or read-replica setup later |
 | Observability | Logs include `tenant_id`; error and usage metrics per tenant |
 | Compliance | Data export and deletion per tenant; terms and privacy policy pages per tenant |
-| Branding | No Papas-specific text or assets in shared code; defaults are neutral |
+| Branding | No Allsportnexus-specific text or assets in shared code; defaults are neutral |
 
 ---
 
@@ -204,8 +204,8 @@ Pricing and billing integration (Stripe/Razorpay subscriptions) is a later phase
 
 | Phase | Deliverable | Done when |
 |---|---|---|
-| 1. Foundation | `tenants` table, `tenant_id` migration, tenant resolver middleware, JWT with tenant, query helper, isolation tests | Existing admin works unchanged for Papas, and two test tenants cannot see each other's data |
-| 2. Sub-domains | Wildcard DNS/TLS, Nginx config, Next.js host-based resolution on storefront and admin, not-found/suspended pages | `papas.<domain>` and `test.<domain>` show different stores |
+| 1. Foundation | `tenants` table, `tenant_id` migration, tenant resolver middleware, JWT with tenant, query helper, isolation tests | Existing admin works unchanged for Allsportnexus, and two test tenants cannot see each other's data |
+| 2. Sub-domains | Wildcard DNS/TLS, Nginx config, Next.js host-based resolution on storefront and admin, not-found/suspended pages | `allsportnexus.<domain>` and `test.<domain>` show different stores |
 | 3. Platform console | Super Admin login, tenant CRUD, seed-on-create, suspend/reactivate, impersonation, audit log | A new vendor can be created and logged into within minutes |
 | 4. Storefront on live data | Remove mock data, connect storefront to the API, theme from settings | Storefront for a new tenant is fully driven by its own admin data |
 | 5. Limits and branding | Plan limits, branding settings, per-tenant payment keys and email | Starter plan limits are enforced and branding changes apply live |
@@ -217,7 +217,7 @@ Pricing and billing integration (Stripe/Razorpay subscriptions) is a later phase
 ## 11. Open Questions (need your decision)
 
 1. **Platform domain**: which domain will the sub-domains sit under? (Needed for DNS/TLS and email.)
-2. **Admin location**: should the vendor admin be at `<tenant>.<domain>/admin` (one app, simpler) or a separate `<tenant>-admin.<domain>`? This spec assumes `/admin` on the same host. Note the admin is a separate Next.js app (`papas_admin`) today, so a proxy rule or a merge is needed.
+2. **Admin location**: should the vendor admin be at `<tenant>.<domain>/admin` (one app, simpler) or a separate `<tenant>-admin.<domain>`? This spec assumes `/admin` on the same host. Note the admin is a separate Next.js app (`sportnexus_admin`) today, so a proxy rule or a merge is needed.
 3. **Isolation level**: is shared-database acceptable for all vendors, or will some require a dedicated DB?
 4. **Payments**: does each vendor use their own gateway account (assumed), or do we collect money and pay out to them?
 5. **Vendor type**: are all vendors cricket/sports retailers (so the product model stays as is), or any retail business (needs a more generic catalogue and attributes)?
@@ -233,10 +233,9 @@ Pricing and billing integration (Stripe/Razorpay subscriptions) is a later phase
 
 | Area | Change |
 |---|---|
-| `papas_admin_backend` | Tenant middleware; every route's SQL gets `tenant_id`; new `tenants`, `plans`, `super_admins` routes; tenant-scoped upload middleware; limit checks |
-| `papas_admin` | Send tenant via host; platform console section for Super Admin; branding and settings pages; handle suspended state |
-| `papas_design` (storefront) | Host-based tenant resolution; fetch from API instead of `src/lib/data.ts`; theme variables; per-tenant metadata |
+| `sportnexus_admin_backend` | Tenant middleware; every route's SQL gets `tenant_id`; new `tenants`, `plans`, `super_admins` routes; tenant-scoped upload middleware; limit checks |
+| `sportnexus_admin` | Send tenant via host; platform console section for Super Admin; branding and settings pages; handle suspended state |
+| `sportnexus_design` (storefront) | Host-based tenant resolution; fetch from API instead of `src/lib/data.ts`; theme variables; per-tenant metadata |
 | Database | Migration per section 7; updated `schema.sql` |
 | Infra | Wildcard DNS and TLS; Nginx host routing; env config for platform domain |
 
-Note: `papas_design/src/` is root-owned in the current environment, so storefront changes will need that permission fixed first.

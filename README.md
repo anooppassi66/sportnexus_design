@@ -1,6 +1,6 @@
-# PAPAS Willow Cricket Store — Next.js Frontend
+# SportNexus Storefront — Next.js Frontend
 
-A production-ready Next.js 14 frontend built from Figma designs for PAPAS Willow Cricket Store.
+A production-ready Next.js 14 frontend built from Figma designs for stores on the SportNexus platform.
 
 ## Tech Stack
 

@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useTenant } from "@/components/TenantProvider";
 
 interface FAQ { q: string; a: string }
 
@@ -143,7 +144,7 @@ const TOPIC_DATA: Record<string, {
     faqs: [
       {
         q: "What payment methods do you accept?",
-        a: "We accept all major credit and debit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, and PAPAS Gift Cards. All payments are processed securely via our encrypted checkout.",
+        a: "We accept all major credit and debit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, and our gift cards. All payments are processed securely via our encrypted checkout.",
       },
       {
         q: "Is my payment information secure?",
@@ -155,7 +156,7 @@ const TOPIC_DATA: Record<string, {
       },
       {
         q: "Can I use multiple payment methods?",
-        a: "You can combine a PAPAS Gift Card with any other payment method. Unfortunately, we cannot split a payment between two credit/debit cards.",
+        a: "You can combine a gift card with any other payment method. Unfortunately, we cannot split a payment between two credit/debit cards.",
       },
       {
         q: "How do I get a VAT receipt or invoice?",
@@ -173,7 +174,7 @@ const TOPIC_DATA: Record<string, {
   },
   account: {
     title: "My Account",
-    description: "Manage your PAPAS account settings, addresses and preferences.",
+    description: "Manage your account settings, addresses and preferences.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7">
         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
@@ -202,7 +203,7 @@ const TOPIC_DATA: Record<string, {
       },
       {
         q: "How do I delete my account?",
-        a: "To delete your account and all associated data, please contact our support team via email at support@papaswillow.com with the subject line 'Account Deletion Request'. We'll process this within 30 days in accordance with our privacy policy.",
+        a: "To delete your account and all associated data, please contact our support team via email at {email} with the subject line 'Account Deletion Request'. We'll process this within 30 days in accordance with our privacy policy.",
       },
       {
         q: "How do I manage my email preferences?",
@@ -251,7 +252,7 @@ const TOPIC_DATA: Record<string, {
   },
   "gift-cards": {
     title: "Gift Cards",
-    description: "Buying, redeeming and checking your PAPAS Gift Card balance.",
+    description: "Buying, redeeming and checking your gift card balance.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" className="w-7 h-7">
         <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M8 7V5a2 2 0 0 1 4 0v2"/><line x1="12" y1="7" x2="12" y2="21"/><line x1="2" y1="12" x2="22" y2="12"/>
@@ -259,8 +260,8 @@ const TOPIC_DATA: Record<string, {
     ),
     faqs: [
       {
-        q: "Where can I buy a PAPAS Gift Card?",
-        a: "PAPAS Gift Cards can be purchased online via the Gift Cards page on our website. They are delivered digitally to the recipient's email address within minutes of purchase.",
+        q: "Where can I buy a gift card?",
+        a: "Gift cards can be purchased online via the Gift Cards page on our website. They are delivered digitally to the recipient's email address within minutes of purchase.",
       },
       {
         q: "What denominations are available?",
@@ -276,7 +277,7 @@ const TOPIC_DATA: Record<string, {
       },
       {
         q: "Do gift cards expire?",
-        a: "PAPAS Gift Cards are valid for 24 months from the date of purchase. Any unused balance after this period will expire.",
+        a: "Gift cards are valid for 24 months from the date of purchase. Any unused balance after this period will expire.",
       },
       {
         q: "Can I use multiple gift cards on one order?",
@@ -311,21 +312,22 @@ const TOPIC_DATA: Record<string, {
       },
       {
         q: "Do you have a physical store?",
-        a: "Yes — PAPAS Willow HQ is located at 10 Cricket Lane, Birmingham. We welcome visitors by appointment. Contact us to arrange a visit, especially for team kit fittings and bulk orders.",
+        a: "Yes — our HQ is located at 10 Cricket Lane, Birmingham. We welcome visitors by appointment. Contact us to arrange a visit, especially for team kit fittings and bulk orders.",
       },
       {
         q: "Can you help with team or bulk orders?",
-        a: "Absolutely. We offer team discounts, custom embroidery and bespoke kit packages for clubs, schools and academies. Contact our team sales department at teams@papaswillow.com for a bespoke quote.",
+        a: "Absolutely. We offer team discounts, custom embroidery and bespoke kit packages for clubs, schools and academies. Contact our team sales department at {email} for a bespoke quote.",
       },
       {
         q: "I have a complaint — who do I contact?",
-        a: "We take all feedback seriously. Please email us at complaints@papaswillow.com with full details of your issue. A senior team member will respond within 2 working days. If you're not satisfied with the outcome, you may escalate to our managing director.",
+        a: "We take all feedback seriously. Please email us at {email} with full details of your issue. A senior team member will respond within 2 working days. If you're not satisfied with the outcome, you may escalate to our managing director.",
       },
     ],
   },
 };
 
 function AccordionItem({ faq, isOpen, onToggle }: { faq: FAQ; isOpen: boolean; onToggle: () => void }) {
+  const email = useTenant().contact_email || "support@sportnexus.com";
   return (
     <div className={`border rounded-[6px] transition-all ${isOpen ? "border-brand-accent shadow-sm" : "border-[#e8e8e8]"}`}>
       <button
@@ -344,7 +346,7 @@ function AccordionItem({ faq, isOpen, onToggle }: { faq: FAQ; isOpen: boolean; o
       {isOpen && (
         <div className="px-5 pb-5">
           <div className="h-px bg-[#f0f0f0] mb-4" />
-          <p className="text-[13px] text-[#555] leading-relaxed">{faq.a}</p>
+          <p className="text-[13px] text-[#555] leading-relaxed">{faq.a.replaceAll("{email}", email)}</p>
         </div>
       )}
     </div>
@@ -358,6 +360,7 @@ export default function HelpTopicPage() {
   const slug = params?.topic as string;
   const topic = TOPIC_DATA[slug];
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const email = useTenant().contact_email || "support@sportnexus.com";
 
   if (!topic) {
     return (
@@ -456,7 +459,7 @@ export default function HelpTopicPage() {
                   Live Chat
                 </Link> */}
                 <a
-                  href="mailto:support@papaswillow.com"
+                  href={`mailto:${email}`}
                   className="flex items-center gap-2 px-5 py-2.5 border border-[#444] text-white text-[13px] font-semibold rounded-[4px] hover:border-brand-accent hover:text-brand-accent transition-colors"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2}>

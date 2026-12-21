@@ -1,10 +1,10 @@
 -- =============================================================
--- Papas Willow Admin System - MySQL Schema
--- Database: papas_admin_db
+-- Allsportnexus Admin System - MySQL Schema
+-- Database: allsportnexus_admin_db
 -- =============================================================
 
-CREATE DATABASE IF NOT EXISTS papas_admin_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE papas_admin_db;
+CREATE DATABASE IF NOT EXISTS allsportnexus_admin_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE allsportnexus_admin_db;
 
 -- ── Roles ────────────────────────────────────────────────────
 CREATE TABLE roles (
@@ -337,4 +337,4 @@ INSERT INTO settings (margin) VALUES (20.00);
 
 -- Default admin user (password: Admin@123)
 INSERT INTO users (name, email, password_hash, role_id, is_active)
-VALUES ('Admin', 'admin@papas.com', '$2b$10$rKJ8T0NQZ6Y5mX3pL1VdUeHqRwI7sF4gA2C9bE6nO0dM5kP8vY1Ju', 1, TRUE);
+VALUES ('Admin', 'admin@allsportnexus.com', '$2b$10$rKJ8T0NQZ6Y5mX3pL1VdUeHqRwI7sF4gA2C9bE6nO0dM5kP8vY1Ju', 1, TRUE);

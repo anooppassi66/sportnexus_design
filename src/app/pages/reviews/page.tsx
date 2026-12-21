@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTenant } from "@/lib/serverTenant";
 
 const STATS = [
   { value: "100,000+", label: "5-Star Reviews" },
@@ -29,7 +30,7 @@ const REVIEWS = [
     rating: 5,
     date: "January 2024",
     title: "International shipping done right",
-    body: "Shipped to New Zealand and arrived in four days. Tracking was accurate the whole way. The pads were exactly as described. Papas clearly know what they're doing with international orders.",
+    body: "Shipped to New Zealand and arrived in four days. Tracking was accurate the whole way. The pads were exactly as described. They clearly know what they're doing with international orders.",
   },
   {
     name: "Ravi S.",
@@ -53,7 +54,7 @@ const REVIEWS = [
     rating: 5,
     date: "October 2023",
     title: "Brilliant for club orders",
-    body: "We placed a bulk club order for 18 players — helmets, pads, gloves, all in mixed sizes. Papas handled it without a single error. Every item correct, packed individually with names labelled. Absolute legends.",
+    body: "We placed a bulk club order for 18 players — helmets, pads, gloves, all in mixed sizes. The team handled it without a single error. Every item correct, packed individually with names labelled. Absolute legends.",
   },
 ];
 
@@ -69,7 +70,8 @@ function Stars({ count }: { count: number }) {
   );
 }
 
-export default function ReviewsPage() {
+export default async function ReviewsPage() {
+  const store = (await getTenant()).tenant?.name || "SportNexus";
   return (
     <main className="bg-[#0f0f0f] min-h-screen">
       {/* Breadcrumb */}
@@ -101,7 +103,7 @@ export default function ReviewsPage() {
             Over 100,000<br />Five-Star Reviews
           </h1>
           <p className="text-white/50 text-[16px] leading-relaxed max-w-[480px] mx-auto mb-8">
-            Don&apos;t take our word for it. Here&apos;s what cricketers across Australia and the world say about shopping with Papas Willow.
+            Don&apos;t take our word for it. Here&apos;s what cricketers across Australia and the world say about shopping with {store}.
           </p>
           <a
             href="https://www.trustpilot.com"

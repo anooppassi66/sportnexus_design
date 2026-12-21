@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getTenant } from "@/lib/serverTenant";
 
 const PROFILES = [
   {
@@ -51,7 +52,8 @@ const PROFILES = [
   },
 ];
 
-export default function KingsAndQueensPage() {
+export default async function KingsAndQueensPage() {
+  const store = (await getTenant()).tenant?.name || "SportNexus";
   return (
     <main className="bg-[#0f0f0f] min-h-screen">
       {/* Breadcrumb */}
@@ -74,12 +76,12 @@ export default function KingsAndQueensPage() {
           <span className="text-[220px] md:text-[320px] leading-none">🏏</span>
         </div>
         <div className="relative max-w-[800px] mx-auto px-4 md:px-[42px]">
-          <p className="text-brand-accent text-[11px] tracking-[3px] uppercase font-semibold mb-4">PAPAS Willow Cricket</p>
+          <p className="text-brand-accent text-[11px] tracking-[3px] uppercase font-semibold mb-4">{store}</p>
           <h1 className="text-white text-[38px] md:text-[62px] font-bold tracking-tight leading-[1.05] mb-6">
             In the Company of<br />Kings &amp; Queens
           </h1>
           <p className="text-white/50 text-[16px] leading-relaxed max-w-[540px]">
-            For over four decades, the greatest names in cricket have trusted Papas Willow. These are the legends who have walked through our doors, trusted our gear, and gone on to make history.
+            For over four decades, the greatest names in cricket have trusted {store}. These are the legends who have walked through our doors, trusted our gear, and gone on to make history.
           </p>
         </div>
       </section>
@@ -114,7 +116,7 @@ export default function KingsAndQueensPage() {
         <div className="max-w-[800px] mx-auto px-4 md:px-[42px] py-14 md:py-20 text-center">
           <p className="text-brand-accent text-[11px] tracking-[3px] uppercase font-semibold mb-4">Your Turn</p>
           <h2 className="text-white text-[28px] md:text-[38px] font-bold mb-5 leading-tight">
-            Play like a legend.<br />Gear up at Papas.
+            Play like a legend.<br />Gear up at {store}.
           </h2>
           <p className="text-white/40 text-[14px] mb-8 max-w-[400px] mx-auto leading-relaxed">
             The same brands and equipment trusted by the world&apos;s greatest cricketers — available to you.

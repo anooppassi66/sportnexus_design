@@ -40,7 +40,7 @@ function brandStyle(tenant?: Tenant) {
 export async function generateMetadata(): Promise<Metadata> {
   const { tenant } = await getTenant();
   return {
-    title: tenant?.name || "PAPAS Willow Cricket Store",
+    title: tenant?.name || "SportNexus",
     description: "Premium cricket equipment – bats, shoes, protective gear, clothing and more from the most trusted names in the game.",
     keywords: "cricket bats, cricket shoes, batting pads, batting gloves, cricket helmets, cricket equipment",
   };
