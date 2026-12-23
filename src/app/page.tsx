@@ -37,7 +37,7 @@ async function getBanners(): Promise<Slide[]> {
     return rows.filter(b => b.is_active).map(b => ({
       id: b.id,
       image: `${UPLOADS}${b.image}`,
-      label: b.title || "Shop Now",
+      label: b.title || "",
       cta: "Shop Now",
       href: b.link || "/products",
     }));
