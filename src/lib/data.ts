@@ -20,16 +20,16 @@ export const ASSETS = {
 
 // ─── Navigation Data ────────────────────────────────────────────────────────
 export const SPORTS_NAV = [
-  { label: "Cricket", href: "/cricket", active: true },
-  { label: "Football", href: "/football" },
-  { label: "Running", href: "/running" },
-  { label: "Lifestyle", href: "/lifestyle" },
-  { label: "Rugby", href: "/rugby" },
-  { label: "Basketball", href: "/basketball" },
-  { label: "Tennis", href: "/tennis" },
-  { label: "Padel", href: "/padel" },
-  { label: "OUTLET", href: "/outlet" },
-  { label: "Stores", href: "/stores" },
+  { label: "Cricket", href: "/", active: true },
+  { label: "Football", href: "/" },
+  { label: "Running", href: "/" },
+  { label: "Lifestyle", href: "/" },
+  { label: "Rugby", href: "/" },
+  { label: "Basketball", href: "/" },
+  { label: "Tennis", href: "/" },
+  { label: "Padel", href: "/" },
+  { label: "OUTLET", href: "/" },
+  { label: "Stores", href: "/" },
 ];
 
 // ─── Department Data ────────────────────────────────────────────────────────
