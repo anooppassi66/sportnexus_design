@@ -1,9 +1,9 @@
 // ─── Image Asset URLs ───────────────────────────────────────────────────────
 export const ASSETS = {
   logo: "/assets/logo.png",
-  heroBanner: "/banner1.webp",
-  secondBanner: "/banner2.webp",
-  thirdBanner: "/banner3.webp",
+  heroBanner: "/",
+  secondBanner: "/",
+  thirdBanner: "/",
   giftCard: "/assets/gift-card.svg",
   // Photographic images — replace these files in /public/assets/ with real images
   brandImage: "",
