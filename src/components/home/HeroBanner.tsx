@@ -3,10 +3,10 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ASSETS } from "@/lib/data";
-import { UPLOADS, tenantHeader } from "@/lib/customerApi";
 
-interface Slide { id: number; image: string; label: string; cta: string; href: string; }
+export interface Slide { id: number; image: string; label: string; cta: string; href: string; }
 
+// Shown when the store has no active banners in Admin > Banners.
 const STATIC_SLIDES: Slide[] = [
   { id: 1, image: ASSETS.heroBanner,    label: "New Balance Footwear",       cta: "Shop Now", href: "/cricket/shoes" },
   { id: 2, image: ASSETS.secondBanner,  label: "Gray-Nicolls Cricket Bats",  cta: "Shop Now", href: "/cricket/bats" },
@@ -15,32 +15,14 @@ const STATIC_SLIDES: Slide[] = [
 
 const AUTOPLAY_INTERVAL = 4500;
 
-export default function HeroBanner() {
-  const [slides, setSlides] = useState<Slide[]>(STATIC_SLIDES);
+export default function HeroBanner({ banners }: { banners: Slide[] }) {
+  const slides = banners.length ? banners : STATIC_SLIDES;
   const [current, setCurrent]     = useState(0);
   const [previous, setPrevious]   = useState<number | null>(null);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [isAnimating, setIsAnimating] = useState(false);
   const [isPaused, setIsPaused]   = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/banners`, { headers: tenantHeader() })
-      .then((r) => r.json())
-      .then((banners: { id: number; image: string; title: string; link: string }[]) => {
-        if (banners?.length) {
-          setSlides(banners.map((b) => ({
-            id: b.id,
-            image: `${UPLOADS}${b.image}`,
-            label: b.title || "Shop Now",
-            cta: "Shop Now",
-            href: b.link || "/products",
-          })));
-          setCurrent(0);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const goTo = useCallback(
     (index: number, dir: "next" | "prev" = "next") => {

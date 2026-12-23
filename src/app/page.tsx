@@ -1,4 +1,4 @@
-import HeroBanner from "@/components/home/HeroBanner";
+import HeroBanner, { type Slide } from "@/components/home/HeroBanner";
 import ShopByDepartment from "@/components/home/ShopByDepartment";
 import ContentTileGrid from "@/components/home/ContentTileGrid";
 import FeaturedProductsSection from "@/components/home/FeaturedProductsSection";
@@ -28,6 +28,22 @@ async function getHomepageData(): Promise<HomepageData | null> {
   } catch { return null; }
 }
 
+// Banners added under Admin > Banners; switched-off ones are left out.
+async function getBanners(): Promise<Slide[]> {
+  try {
+    const res = await fetch(`${API}/banners`, { headers: serverTenantHeaders(), cache: "no-store" });
+    if (!res.ok) return [];
+    const rows: { id: number; image: string; title: string | null; link: string | null; is_active: number }[] = await res.json();
+    return rows.filter(b => b.is_active).map(b => ({
+      id: b.id,
+      image: `${UPLOADS}${b.image}`,
+      label: b.title || "Shop Now",
+      cta: "Shop Now",
+      href: b.link || "/products",
+    }));
+  } catch { return []; }
+}
+
 function catToTile(cat: HomeCat) {
   return {
     id: cat.id,
@@ -38,7 +54,7 @@ function catToTile(cat: HomeCat) {
 }
 
 export default async function HomePage() {
-  const hp = await getHomepageData();
+  const [hp, banners] = await Promise.all([getHomepageData(), getBanners()]);
 
   const shopDepts = (hp?.shop_by_department || []).map(c => ({
     id: c.id, name: c.name,
@@ -67,7 +83,7 @@ export default async function HomePage() {
 
   return (
     <main>
-      <HeroBanner />
+      <HeroBanner banners={banners} />
       {shopDepts.length > 0 && <ShopByDepartment departments={shopDepts} />}
       {essentialTiles.length > 0 && <ContentTileGrid title="Cricket Essentials" tiles={essentialTiles} layout="4col" dark />}
       {shoeTiles.length > 0 && <ContentTileGrid title="Cricket Shoes" tiles={shoeTiles} layout="2col" dark />}
